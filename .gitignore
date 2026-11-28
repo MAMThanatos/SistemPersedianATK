@@ -1,0 +1,15 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+~$*.docx
+
+# Environment / local overrides
+.env
+config/database.local.php
+config/app.local.php
+
+# Temporary & vendor folders
+vendor/
+node_modules/
+tmp/
