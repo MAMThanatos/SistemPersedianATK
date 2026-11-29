@@ -1,0 +1,13 @@
+# Matikan daftar isi direktori otomatis di browser
+Options -Indexes
+
+# Blokir akses langsung dari browser ke folder internal aplikasi
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config|database|docs)/ - [F,L]
+</IfModule>
+
+# Blokir akses ke file tersembunyi seperti .gitignore atau .env
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
