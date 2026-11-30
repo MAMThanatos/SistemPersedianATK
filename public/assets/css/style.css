@@ -1,58 +1,274 @@
-/* Custom Styles - InvenATK */
+/* ============================================================================
+   InvenATK Custom Theme - Modern Slate Navy & Indigo UI
+   ============================================================================ */
 
+:root {
+    --inven-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --inven-bg: #f1f5f9;
+    --inven-surface: #ffffff;
+    --inven-border: #e2e8f0;
+    --inven-text: #0f172a;
+    --inven-muted: #64748b;
+    --inven-primary: #2563eb;
+    --inven-indigo: #4f46e5;
+    --inven-sidebar-bg: #0f172a;
+    --inven-sidebar-bg-2: #1e293b;
+}
+
+body {
+    font-family: var(--inven-font);
+    font-size: 15px;
+    color: var(--inven-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------- Login Page -------------------- */
 .login-page {
-    background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+    background: radial-gradient(circle at top left, #dbeafe 0%, #eff6ff 45%, #e2e8f0 100%);
+}
+
+.login-shell {
+    border: 1px solid rgba(226, 232, 240, 0.9);
 }
 
 .login-brand-panel {
-    background: linear-gradient(160deg, #0d6efd 0%, #0a4296 100%);
+    background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 55%, #4f46e5 100%);
 }
 
+.login-brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+.login-submit-btn {
+    background: linear-gradient(90deg, var(--inven-primary) 0%, var(--inven-indigo) 100%);
+    border: none;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.login-submit-btn:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
+}
+
+.demo-fill-btn {
+    border-color: var(--inven-border);
+    background-color: #f8fafc;
+    transition: all 0.15s ease;
+}
+
+.demo-fill-btn:hover {
+    background-color: #eff6ff;
+    border-color: #93c5fd;
+    color: var(--inven-text);
+}
+
+/* -------------------- App Layout -------------------- */
 .app-body {
-    background-color: #f4f6f9;
+    background-color: var(--inven-bg);
 }
 
 .app-sidebar {
-    width: 260px;
+    width: 268px;
     min-height: 100vh;
     flex-shrink: 0;
+    background: linear-gradient(180deg, var(--inven-sidebar-bg) 0%, var(--inven-sidebar-bg-2) 100%);
     transition: transform 0.25s ease;
 }
 
+.brand-logo-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.sidebar-subtitle {
+    color: #94a3b8;
+    font-size: 0.74rem;
+}
+
 .app-sidebar .nav-link {
-    color: rgba(255, 255, 255, 0.78);
-    border-radius: 0.5rem;
-    padding: 0.55rem 0.85rem;
-    font-size: 0.92rem;
+    color: #cbd5e1;
+    border-radius: 0.6rem;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
 }
 
 .app-sidebar .nav-link:hover {
-    color: #fff;
-    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
 .app-sidebar .nav-link.active {
-    color: #fff;
-    background-color: #0d6efd;
+    color: #ffffff;
+    background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
     font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
 }
 
 .nav-section-title {
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
     font-weight: 700;
+    color: #64748b;
+}
+
+.sidebar-user-card {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.user-avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-role-text {
+    font-size: 0.76rem;
+    color: #94a3b8;
+}
+
+.app-topbar {
+    min-height: 64px;
+    border-bottom: 1px solid var(--inven-border);
+}
+
+.topbar-user-pill {
+    font-size: 0.9rem;
+    background: #f8fafc;
+    border: 1px solid var(--inven-border);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+}
+
+/* -------------------- Cards & Dashboard -------------------- */
+.dashboard-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    border: 1px solid var(--inven-border);
+}
+
+.app-card {
+    background: var(--inven-surface);
+    border: 1px solid var(--inven-border);
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+.app-card .card-header {
+    border-bottom: 1px solid var(--inven-border);
+}
+
+.kpi-card {
+    background: var(--inven-surface);
+    border: 1px solid var(--inven-border);
+    border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    border-top: 3px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.kpi-primary { border-top-color: #2563eb; }
+.kpi-success { border-top-color: #16a34a; }
+.kpi-danger  { border-top-color: #dc2626; }
+.kpi-warning { border-top-color: #d97706; }
+
+.kpi-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--inven-muted);
+    margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--inven-text);
 }
 
 .stat-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.4rem;
+    font-size: 1.45rem;
 }
 
+.soft-icon-primary { background-color: #eff6ff; color: #2563eb; }
+.soft-icon-success { background-color: #f0fdf4; color: #16a34a; }
+.soft-icon-danger  { background-color: #fef2f2; color: #dc2626; }
+.soft-icon-warning { background-color: #fffbeb; color: #d97706; }
+
+/* -------------------- Tables & Soft Badges -------------------- */
+.app-table thead th {
+    background-color: #f8fafc;
+    color: var(--inven-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--inven-border);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.app-table tbody td {
+    font-size: 0.93rem;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-color: #f1f5f9;
+}
+
+.table-subtext {
+    font-size: 0.82rem;
+}
+
+.badge[class*="soft-badge-"] {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.42em 0.8em;
+}
+
+.soft-badge-primary   { background-color: #dbeafe; color: #1d4ed8; }
+.soft-badge-success   { background-color: #dcfce7; color: #15803d; }
+.soft-badge-warning   { background-color: #fef3c7; color: #b45309; }
+.soft-badge-danger    { background-color: #fee2e2; color: #b91c1c; }
+.soft-badge-info      { background-color: #e0f2fe; color: #0369a1; }
+.soft-badge-secondary { background-color: #f1f5f9; color: #475569; }
+
+/* -------------------- Mobile Responsive -------------------- */
 @media (max-width: 991.98px) {
     .app-sidebar {
         position: fixed;

@@ -12,6 +12,20 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Tombol lihat / sembunyikan password pada halaman Login
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const passwordInput = document.getElementById('password');
+    if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener('click', function () {
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+            const icon = togglePasswordBtn.querySelector('i');
+            if (icon) {
+                icon.className = isHidden ? 'bi bi-eye-slash' : 'bi bi-eye';
+            }
+        });
+    }
+
     // Toggle sidebar pada layar kecil (mobile/tablet)
     const sidebar = document.getElementById('appSidebar');
     const toggleBtn = document.getElementById('sidebarToggleBtn');

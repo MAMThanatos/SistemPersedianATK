@@ -4,13 +4,15 @@ $activePage = $activePage ?? '';
 $flash = getFlash();
 ?>
 <!-- Sidebar Navigasi Dinamis (Menyesuaikan Hak Akses RBAC) -->
-<aside id="appSidebar" class="app-sidebar bg-dark text-white d-flex flex-column">
-    <div class="sidebar-header px-3 py-3 border-bottom border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+<aside id="appSidebar" class="app-sidebar text-white d-flex flex-column">
+    <div class="sidebar-header px-3 py-3 border-bottom border-white border-opacity-10 d-flex align-items-center justify-content-between">
         <a href="<?= e(baseUrl('index.php?page=dashboard')) ?>" class="text-decoration-none text-white d-flex align-items-center gap-2">
-            <span class="badge bg-primary p-2 rounded-3"><i class="bi bi-box-seam-fill"></i></span>
+            <span class="brand-logo-box">
+                <i class="bi bi-box-seam-fill"></i>
+            </span>
             <div>
-                <div class="fw-bold lh-1"><?= e(appConfig('name')) ?></div>
-                <small class="text-secondary" style="font-size: 0.72rem;">Persediaan Barang & ATK</small>
+                <div class="fw-bold fs-5 lh-1"><?= e(appConfig('name')) ?></div>
+                <small class="sidebar-subtitle">Sistem Persediaan ATK</small>
             </div>
         </a>
         <button type="button" class="btn btn-sm btn-outline-light d-lg-none" id="sidebarCloseBtn" aria-label="Tutup Menu">
@@ -24,13 +26,13 @@ $flash = getFlash();
                 <li class="nav-item">
                     <a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>"
                        href="<?= e(baseUrl('index.php?page=dashboard')) ?>">
-                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        <i class="bi bi-grid-1x2-fill me-2"></i> Dashboard
                     </a>
                 </li>
             <?php endif; ?>
 
             <?php if (RBAC::canAny(['items.view', 'categories.view', 'suppliers.view'])): ?>
-                <li class="nav-section-title mt-3 mb-1 px-2 text-uppercase text-secondary">Master Persediaan</li>
+                <li class="nav-section-title mt-3 mb-1 px-2 text-uppercase">Master Persediaan</li>
                 <?php if (RBAC::can('items.view')): ?>
                     <li class="nav-item">
                         <a class="nav-link <?= $activePage === 'items' ? 'active' : '' ?>"
@@ -58,7 +60,7 @@ $flash = getFlash();
             <?php endif; ?>
 
             <?php if (RBAC::canAny(['transactions.view', 'reports.view'])): ?>
-                <li class="nav-section-title mt-3 mb-1 px-2 text-uppercase text-secondary">Transaksi & Laporan</li>
+                <li class="nav-section-title mt-3 mb-1 px-2 text-uppercase">Transaksi & Laporan</li>
                 <?php if (RBAC::can('transactions.view')): ?>
                     <li class="nav-item">
                         <a class="nav-link <?= $activePage === 'transactions' ? 'active' : '' ?>"
@@ -78,7 +80,7 @@ $flash = getFlash();
             <?php endif; ?>
 
             <?php if (RBAC::canAny(['users.view', 'rbac.view'])): ?>
-                <li class="nav-section-title mt-3 mb-1 px-2 text-uppercase text-secondary">Administrasi & RBAC</li>
+                <li class="nav-section-title mt-3 mb-1 px-2 text-uppercase">Administrasi & RBAC</li>
                 <?php if (RBAC::can('users.view')): ?>
                     <li class="nav-item">
                         <a class="nav-link <?= $activePage === 'users' ? 'active' : '' ?>"
@@ -99,13 +101,20 @@ $flash = getFlash();
         </ul>
     </nav>
 
-    <div class="p-3 border-top border-secondary border-opacity-25 small">
-        <div class="d-flex align-items-center justify-content-between">
-            <div class="text-truncate pe-2">
-                <div class="fw-semibold text-truncate"><?= e($user['full_name'] ?? 'Pengguna') ?></div>
-                <span class="badge bg-primary bg-opacity-75"><?= e($user['role_name'] ?? '-') ?></span>
+    <div class="p-3 border-top border-white border-opacity-10">
+        <div class="sidebar-user-card d-flex align-items-center justify-content-between p-2 rounded-3">
+            <div class="d-flex align-items-center gap-2 text-truncate pe-2">
+                <span class="user-avatar-circle">
+                    <?= e(strtoupper(substr((string) ($user['full_name'] ?? 'U'), 0, 1))) ?>
+                </span>
+                <div class="text-truncate">
+                    <div class="fw-semibold text-truncate text-white" style="font-size: 0.9rem;">
+                        <?= e($user['full_name'] ?? 'Pengguna') ?>
+                    </div>
+                    <div class="sidebar-role-text"><?= e($user['role_name'] ?? '-') ?></div>
+                </div>
             </div>
-            <a href="<?= e(baseUrl('index.php?page=logout')) ?>" class="btn btn-sm btn-outline-danger" title="Logout">
+            <a href="<?= e(baseUrl('index.php?page=logout')) ?>" class="btn btn-sm btn-outline-light border-opacity-25" title="Logout">
                 <i class="bi bi-box-arrow-right"></i>
             </a>
         </div>
@@ -114,19 +123,21 @@ $flash = getFlash();
 
 <!-- Area Konten Utama -->
 <div class="app-main flex-grow-1 d-flex flex-column min-vh-100">
-    <header class="app-topbar bg-white border-bottom px-3 px-md-4 py-2 d-flex align-items-center justify-content-between sticky-top">
+    <header class="app-topbar bg-white px-3 px-md-4 d-flex align-items-center justify-content-between sticky-top">
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" id="sidebarToggleBtn" aria-label="Buka Menu">
                 <i class="bi bi-list fs-5"></i>
             </button>
             <h6 class="mb-0 fw-semibold text-dark"><?= e(appConfig('full_name')) ?></h6>
         </div>
-        <div class="d-flex align-items-center gap-3 small">
-            <span class="text-muted d-none d-sm-inline">
-                Login sebagai: <strong><?= e($user['username'] ?? '-') ?></strong>
-                (<span class="text-primary fw-semibold"><?= e($user['role_name'] ?? '-') ?></span>)
-            </span>
-            <a href="<?= e(baseUrl('index.php?page=logout')) ?>" class="btn btn-sm btn-outline-danger">
+        <div class="d-flex align-items-center gap-3">
+            <div class="d-none d-sm-flex align-items-center gap-2 topbar-user-pill">
+                <i class="bi bi-person-circle text-primary"></i>
+                <span class="text-secondary">Akun:</span>
+                <strong class="text-dark"><?= e($user['username'] ?? '-') ?></strong>
+                <span class="badge soft-badge-primary rounded-pill"><?= e($user['role_name'] ?? '-') ?></span>
+            </div>
+            <a href="<?= e(baseUrl('index.php?page=logout')) ?>" class="btn btn-sm btn-outline-danger rounded-3 px-3">
                 <i class="bi bi-box-arrow-right me-1"></i> Keluar
             </a>
         </div>
@@ -134,7 +145,7 @@ $flash = getFlash();
 
     <main class="p-3 p-md-4 flex-grow-1">
         <?php if (!empty($flash)): ?>
-            <div class="alert alert-<?= e($flash['type']) ?> alert-dismissible fade show" role="alert">
+            <div class="alert alert-<?= e($flash['type']) ?> alert-dismissible fade show shadow-sm border-0" role="alert">
                 <?= e($flash['message']) ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
