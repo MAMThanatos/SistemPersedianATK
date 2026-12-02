@@ -76,6 +76,66 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Isi modal Edit Supplier
+    document.querySelectorAll('.edit-supplier-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.getElementById('editSupplierId').value = btn.dataset.id || '';
+            document.getElementById('editSupplierName').value = btn.dataset.name || '';
+            document.getElementById('editSupplierContact').value = btn.dataset.contactPerson || '';
+            document.getElementById('editSupplierPhone').value = btn.dataset.phone || '';
+            document.getElementById('editSupplierEmail').value = btn.dataset.email || '';
+            document.getElementById('editSupplierAddress').value = btn.dataset.address || '';
+        });
+    });
+
+    // Tampilkan/sembunyikan pilihan Supplier sesuai Jenis Transaksi (Masuk vs Keluar)
+    function toggleSupplierField(selectEl) {
+        const groupId = selectEl.dataset.supplierGroup;
+        const groupEl = groupId ? document.getElementById(groupId) : null;
+        if (!groupEl) return;
+        groupEl.style.display = selectEl.value === 'in' ? '' : 'none';
+    }
+
+    document.querySelectorAll('.tx-type-select').forEach(function (selectEl) {
+        toggleSupplierField(selectEl);
+        selectEl.addEventListener('change', function () {
+            toggleSupplierField(selectEl);
+        });
+    });
+
+    // Isi modal Edit Transaksi Pending
+    document.querySelectorAll('.edit-tx-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const typeSelect = document.getElementById('editTxType');
+            document.getElementById('editTxId').value = btn.dataset.id || '';
+            typeSelect.value = btn.dataset.type || 'in';
+            toggleSupplierField(typeSelect);
+            document.getElementById('editTxItemId').value = btn.dataset.itemId || '';
+            document.getElementById('editTxSupplierId').value = btn.dataset.supplierId && btn.dataset.supplierId !== '0' ? btn.dataset.supplierId : '';
+            document.getElementById('editTxQuantity').value = btn.dataset.quantity || '1';
+            document.getElementById('editTxDate').value = btn.dataset.date || '';
+            document.getElementById('editTxNote').value = btn.dataset.note || '';
+        });
+    });
+
+    // Isi modal Konfirmasi Approve / Reject Transaksi
+    document.querySelectorAll('.tx-decision-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const isApprove = btn.dataset.decision === 'approve';
+            document.getElementById('txDecisionForm').action = btn.dataset.action || '';
+            document.getElementById('txDecisionId').value = btn.dataset.id || '';
+            document.getElementById('txDecisionTitle').textContent = isApprove ? 'Setujui Transaksi?' : 'Tolak Transaksi?';
+            document.getElementById('txDecisionDesc').textContent = isApprove
+                ? 'Menyetujui transaksi ini akan langsung memperbarui jumlah stok barang di gudang:'
+                : 'Transaksi akan ditandai sebagai REJECTED dan stok barang tidak akan berubah:';
+            document.getElementById('txDecisionLabel').textContent = btn.dataset.label || '';
+
+            const submitBtn = document.getElementById('txDecisionSubmitBtn');
+            submitBtn.className = isApprove ? 'btn btn-success px-4' : 'btn btn-danger px-4';
+            submitBtn.textContent = isApprove ? 'Ya, Approve' : 'Ya, Reject';
+        });
+    });
+
     // Isi modal Konfirmasi Hapus (umum untuk semua modul)
     document.querySelectorAll('.delete-confirm-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
