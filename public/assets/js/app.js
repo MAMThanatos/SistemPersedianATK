@@ -42,4 +42,49 @@ document.addEventListener('DOMContentLoaded', function () {
             sidebar.classList.remove('show');
         });
     }
+
+    // Isi modal Edit Barang
+    document.querySelectorAll('.edit-item-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.getElementById('editItemId').value = btn.dataset.id || '';
+            document.getElementById('editItemCode').value = btn.dataset.code || '';
+            document.getElementById('editItemName').value = btn.dataset.name || '';
+            document.getElementById('editItemCategoryId').value = btn.dataset.categoryId || '';
+            document.getElementById('editItemUnitId').value = btn.dataset.unitId || '';
+            document.getElementById('editItemStock').value = btn.dataset.stock || '0';
+            document.getElementById('editItemMinStock').value = btn.dataset.minStock || '0';
+            document.getElementById('editItemLocation').value = btn.dataset.location || '';
+            document.getElementById('editItemDescription').value = btn.dataset.description || '';
+        });
+    });
+
+    // Isi modal Edit Kategori
+    document.querySelectorAll('.edit-category-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.getElementById('editCategoryId').value = btn.dataset.id || '';
+            document.getElementById('editCategoryName').value = btn.dataset.name || '';
+            document.getElementById('editCategoryDescription').value = btn.dataset.description || '';
+        });
+    });
+
+    // Isi modal Edit Satuan
+    document.querySelectorAll('.edit-unit-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.getElementById('editUnitId').value = btn.dataset.id || '';
+            document.getElementById('editUnitName').value = btn.dataset.name || '';
+            document.getElementById('editUnitSymbol').value = btn.dataset.symbol || '';
+        });
+    });
+
+    // Isi modal Konfirmasi Hapus (umum untuk semua modul)
+    document.querySelectorAll('.delete-confirm-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const form = document.getElementById('deleteConfirmForm');
+            const idInput = document.getElementById('deleteConfirmId');
+            const labelEl = document.getElementById('deleteConfirmLabel');
+            if (form) form.action = btn.dataset.action || '';
+            if (idInput) idInput.value = btn.dataset.id || '';
+            if (labelEl) labelEl.textContent = btn.dataset.label || '';
+        });
+    });
 });
