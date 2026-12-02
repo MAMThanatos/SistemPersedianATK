@@ -147,4 +147,37 @@ document.addEventListener('DOMContentLoaded', function () {
             if (labelEl) labelEl.textContent = btn.dataset.label || '';
         });
     });
+
+    // Isi modal Edit User
+    document.querySelectorAll('.edit-user-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.getElementById('editUserId').value = btn.dataset.id || '';
+            document.getElementById('editUserFullName').value = btn.dataset.fullName || '';
+            document.getElementById('editUserUsername').value = btn.dataset.username || '';
+            document.getElementById('editUserEmail').value = btn.dataset.email || '';
+            document.getElementById('editUserRoleId').value = btn.dataset.roleId || '';
+            document.getElementById('editUserActive').checked = btn.dataset.isActive === '1';
+        });
+    });
+
+    // Isi modal Edit Role
+    document.querySelectorAll('.edit-role-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.getElementById('editRoleId').value = btn.dataset.id || '';
+            document.getElementById('editRoleName').value = btn.dataset.name || '';
+            document.getElementById('editRoleDescription').value = btn.dataset.description || '';
+        });
+    });
+
+    // Centang / kosongkan semua izin pada satu kolom Role di Matriks RBAC
+    document.querySelectorAll('.rbac-select-all').forEach(function (masterCheckbox) {
+        masterCheckbox.addEventListener('change', function () {
+            const roleId = masterCheckbox.dataset.roleId;
+            document.querySelectorAll('.rbac-role-' + roleId).forEach(function (cb) {
+                if (!cb.disabled) {
+                    cb.checked = masterCheckbox.checked;
+                }
+            });
+        });
+    });
 });
