@@ -283,3 +283,31 @@ body {
         transform: translateX(0);
     }
 }
+
+/* -------------------- Print Styles (Laporan) -------------------- */
+@media print {
+    body,
+    .app-body {
+        background: #ffffff !important;
+        font-size: 12px;
+    }
+
+    .app-sidebar,
+    .app-topbar,
+    footer,
+    .d-print-none {
+        display: none !important;
+    }
+
+    .app-main,
+    main {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .app-card,
+    .kpi-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+}
