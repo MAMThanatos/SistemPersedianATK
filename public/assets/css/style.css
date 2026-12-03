@@ -1,18 +1,18 @@
 /* ============================================================================
-   InvenATK Custom Theme - Modern Slate Navy & Indigo UI
+   StockFlow Custom Theme - Clean Slate Navy & Indigo UI
    ============================================================================ */
 
 :root {
     --inven-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --inven-bg: #f1f5f9;
+    --inven-bg: #f8fafc;
     --inven-surface: #ffffff;
     --inven-border: #e2e8f0;
     --inven-text: #0f172a;
     --inven-muted: #64748b;
     --inven-primary: #2563eb;
-    --inven-indigo: #4f46e5;
-    --inven-sidebar-bg: #0f172a;
-    --inven-sidebar-bg-2: #1e293b;
+    --inven-primary-hover: #1d4ed8;
+    --inven-slate: #0f172a;
+    --inven-slate-hover: #1e293b;
 }
 
 body {
@@ -22,41 +22,111 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* -------------------- Login Page -------------------- */
+/* Global Button & Form Consistency */
+.btn-primary {
+    background-color: var(--inven-slate);
+    border-color: var(--inven-slate);
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--inven-slate-hover) !important;
+    border-color: var(--inven-slate-hover) !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-primary {
+    color: var(--inven-primary);
+    border-color: #bfdbfe;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--inven-primary);
+    border-color: var(--inven-primary);
+    color: #ffffff;
+}
+
+.form-control,
+.form-select {
+    border-color: #cbd5e1;
+    border-radius: 0.55rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--inven-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* -------------------- Login Page (Minimalist) -------------------- */
 .login-page {
-    background: radial-gradient(circle at top left, #dbeafe 0%, #eff6ff 45%, #e2e8f0 100%);
+    background-color: var(--inven-bg);
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 24px 24px;
 }
 
-.login-shell {
-    border: 1px solid rgba(226, 232, 240, 0.9);
+.login-container {
+    max-width: 420px;
 }
 
-.login-brand-panel {
-    background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 55%, #4f46e5 100%);
-}
-
-.login-brand-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+.login-logo-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: var(--inven-primary);
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3rem;
-    color: #fff;
+    font-size: 1.1rem;
+}
+
+.tracking-tight {
+    letter-spacing: -0.02em;
+}
+
+.login-card {
+    background-color: var(--inven-surface);
+    border: 1px solid var(--inven-border) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.login-input {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+}
+
+.login-eye-btn {
+    border-color: #cbd5e1;
+    border-left: 0;
+    color: var(--inven-muted);
+    background-color: #ffffff;
+    border-top-right-radius: 0.55rem;
+    border-bottom-right-radius: 0.55rem;
+}
+
+.login-eye-btn:hover,
+.login-eye-btn:focus {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+    color: var(--inven-text);
 }
 
 .login-submit-btn {
-    background: linear-gradient(90deg, var(--inven-primary) 0%, var(--inven-indigo) 100%);
+    background-color: var(--inven-slate);
+    color: #ffffff;
     border: none;
-    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    padding: 0.72rem 1rem;
+    font-size: 0.95rem;
+    transition: background-color 0.15s ease;
 }
 
-.login-submit-btn:hover {
-    filter: brightness(1.05);
-    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
+.login-submit-btn:hover,
+.login-submit-btn:focus {
+    background-color: var(--inven-slate-hover);
+    color: #ffffff;
 }
 
 /* -------------------- App Layout -------------------- */
@@ -68,7 +138,7 @@ body {
     width: 268px;
     min-height: 100vh;
     flex-shrink: 0;
-    background: linear-gradient(180deg, var(--inven-sidebar-bg) 0%, var(--inven-sidebar-bg-2) 100%);
+    background-color: var(--inven-slate);
     transition: transform 0.25s ease;
 }
 
@@ -76,7 +146,7 @@ body {
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%);
+    background-color: var(--inven-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -91,7 +161,7 @@ body {
 
 .app-sidebar .nav-link {
     color: #cbd5e1;
-    border-radius: 0.6rem;
+    border-radius: 0.55rem;
     padding: 0.65rem 0.9rem;
     font-size: 0.94rem;
     font-weight: 500;
@@ -105,9 +175,8 @@ body {
 
 .app-sidebar .nav-link.active {
     color: #ffffff;
-    background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+    background-color: var(--inven-primary);
     font-weight: 600;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
 }
 
 .nav-section-title {
@@ -125,7 +194,7 @@ body {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    background-color: var(--inven-primary);
     color: #fff;
     font-weight: 700;
     font-size: 0.95rem;
@@ -155,8 +224,9 @@ body {
 
 /* -------------------- Cards & Dashboard -------------------- */
 .dashboard-hero {
-    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    background: var(--inven-surface);
     border: 1px solid var(--inven-border);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .app-card {
@@ -175,20 +245,14 @@ body {
     background: var(--inven-surface);
     border: 1px solid var(--inven-border);
     border-radius: 14px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    border-top: 3px solid transparent;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
 }
-
-.kpi-primary { border-top-color: #2563eb; }
-.kpi-success { border-top-color: #16a34a; }
-.kpi-danger  { border-top-color: #dc2626; }
-.kpi-warning { border-top-color: #d97706; }
 
 .kpi-label {
     font-size: 0.88rem;
@@ -218,6 +282,32 @@ body {
 .soft-icon-success { background-color: #f0fdf4; color: #16a34a; }
 .soft-icon-danger  { background-color: #fef2f2; color: #dc2626; }
 .soft-icon-warning { background-color: #fffbeb; color: #d97706; }
+.soft-icon-info    { background-color: #f0f9ff; color: #0284c7; }
+
+/* -------------------- Floating Toast Popup -------------------- */
+.app-toast {
+    min-width: 310px;
+    max-width: 400px;
+    background-color: #ffffff;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+    border-left: 4px solid var(--inven-primary) !important;
+}
+
+.app-toast-success { border-left-color: #16a34a !important; }
+.app-toast-danger  { border-left-color: #dc2626 !important; }
+.app-toast-warning { border-left-color: #d97706 !important; }
+.app-toast-info    { border-left-color: #0284c7 !important; }
+
+.app-toast-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
 
 /* -------------------- Tables & Soft Badges -------------------- */
 .app-table thead th {

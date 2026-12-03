@@ -144,9 +144,4 @@ $flash = getFlash();
     </header>
 
     <main class="p-3 p-md-4 flex-grow-1">
-        <?php if (!empty($flash)): ?>
-            <div class="alert alert-<?= e($flash['type']) ?> alert-dismissible fade show shadow-sm border-0" role="alert">
-                <?= e($flash['message']) ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        <?php endif; ?>
+        <?php require __DIR__ . '/flash_popup.php'; ?>

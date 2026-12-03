@@ -1,4 +1,11 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // Tampilkan notifikasi popup (Toast) otomatis jika ada flash message
+    const flashToastEl = document.getElementById('appFlashToast');
+    if (flashToastEl && typeof bootstrap !== 'undefined') {
+        const toast = new bootstrap.Toast(flashToastEl);
+        toast.show();
+    }
+
     // Tombol lihat / sembunyikan password pada halaman Login
     const togglePasswordBtn = document.getElementById('togglePasswordBtn');
     const passwordInput = document.getElementById('password');
