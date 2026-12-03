@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= e($pageTitle ?? 'Login - InvenATK') ?></title>
+    <title><?= e($pageTitle ?? 'Login - StockFlow') ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
                         </div>
 
                         <div class="pt-4 mt-4 border-top border-white border-opacity-10 small text-white-50">
-                            &copy; <?= date('Y') ?> <?= e(appConfig('name')) ?> &bull; Web Pemrograman 2
+                            &copy; <?= date('Y') ?> <?= e(appConfig('name')) ?>
                         </div>
                     </div>
 
@@ -109,36 +109,6 @@
                                 <i class="bi bi-box-arrow-in-right me-2"></i>Masuk ke Dashboard
                             </button>
                         </form>
-
-                        <!-- Akun Demo Ringkas -->
-                        <div class="mt-4 pt-3 border-top">
-                            <div class="text-secondary small fw-semibold mb-2">
-                                <i class="bi bi-lightning-charge-fill text-warning me-1"></i>Uji Coba Cepat Akun Demo:
-                            </div>
-                            <div class="row g-2">
-                                <div class="col-4">
-                                    <button type="button" class="btn btn-outline-secondary btn-sm w-100 py-2 demo-fill-btn"
-                                            data-username="admin" data-password="admin123">
-                                        <div class="fw-bold text-dark">Admin</div>
-                                        <div class="text-muted" style="font-size: 0.72rem;">admin / admin123</div>
-                                    </button>
-                                </div>
-                                <div class="col-4">
-                                    <button type="button" class="btn btn-outline-secondary btn-sm w-100 py-2 demo-fill-btn"
-                                            data-username="staff" data-password="staff123">
-                                        <div class="fw-bold text-dark">Staff</div>
-                                        <div class="text-muted" style="font-size: 0.72rem;">staff / staff123</div>
-                                    </button>
-                                </div>
-                                <div class="col-4">
-                                    <button type="button" class="btn btn-outline-secondary btn-sm w-100 py-2 demo-fill-btn"
-                                            data-username="manager" data-password="manager123">
-                                        <div class="fw-bold text-dark">Manager</div>
-                                        <div class="text-muted" style="font-size: 0.72rem;">manager / manager123</div>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>

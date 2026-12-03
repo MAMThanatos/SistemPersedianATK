@@ -1,6 +1,6 @@
-# Dokumentasi Struktur Database — InvenATK
+# Dokumentasi Struktur Database — StockFlow
 
-Dokumen ini berisi rincian struktur database **InvenATK (Sistem Informasi Persediaan Barang & ATK)** yang dapat langsung digunakan untuk bab **Struktur Database** pada file dokumentasi Word (`.docx`).
+Dokumen ini berisi rincian struktur database **StockFlow (Sistem Informasi Persediaan Barang & ATK)** yang dapat langsung digunakan untuk bab **Struktur Database** pada file dokumentasi Word (`.docx`).
 
 ---
 

@@ -1,4 +1,4 @@
-# InvenATK — Sistem Informasi Persediaan Barang & ATK Berbasis Web
+# StockFlow — Sistem Informasi Persediaan Barang & ATK Berbasis Web
 
 Aplikasi berbasis web (**PHP 8.2 Native + MySQL/MariaDB + Bootstrap 5**) untuk mengelola persediaan barang dan Alat Tulis Kantor (ATK) dengan penerapan **Role Based Access Control (RBAC)** dinamis berbasis database.
 

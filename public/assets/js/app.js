@@ -1,17 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // Tombol isi cepat akun demo pada halaman Login
-    document.querySelectorAll('.demo-fill-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            const usernameInput = document.getElementById('username');
-            const passwordInput = document.getElementById('password');
-            if (usernameInput && passwordInput) {
-                usernameInput.value = btn.dataset.username || '';
-                passwordInput.value = btn.dataset.password || '';
-                usernameInput.focus();
-            }
-        });
-    });
-
     // Tombol lihat / sembunyikan password pada halaman Login
     const togglePasswordBtn = document.getElementById('togglePasswordBtn');
     const passwordInput = document.getElementById('password');

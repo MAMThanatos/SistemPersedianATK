@@ -1,6 +1,6 @@
 <?php
 /**
- * Konfigurasi Umum Aplikasi InvenATK
+ * Konfigurasi Umum Aplikasi StockFlow
  */
 
 // Deteksi base URL otomatis agar berjalan di XAMPP maupun hosting (termasuk subfolder)
@@ -10,7 +10,7 @@ $scriptDir = rtrim($scriptDir, '/');
 $scriptDir = str_replace(' ', '%20', $scriptDir);
 
 $config = [
-    'name'      => 'InvenATK',
+    'name'      => 'StockFlow',
     'full_name' => 'Sistem Informasi Persediaan Barang & ATK',
     'timezone'  => 'Asia/Jakarta',
     'base_url'  => $scriptDir,
