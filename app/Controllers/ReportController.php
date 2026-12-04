@@ -1,7 +1,7 @@
 <?php
 /**
  * ReportController
- * Menangani tampilan laporan persediaan, cetak laporan, dan export CSV.
+ * Menangani tampilan laporan persediaan, cetak laporan, export Excel (.xls), dan export CSV.
  */
 
 require_once __DIR__ . '/../Models/Report.php';
@@ -48,6 +48,94 @@ class ReportController
         require __DIR__ . '/../Views/layouts/sidebar.php';
         require __DIR__ . '/../Views/reports/index.php';
         require __DIR__ . '/../Views/layouts/footer.php';
+    }
+
+    public function exportExcel(): void
+    {
+        RBAC::authorize('reports.export');
+
+        $filters = $this->parseFilters();
+        $transactions = $this->reportModel->getTransactionReport(
+            $filters['start_date'],
+            $filters['end_date'],
+            $filters['type'],
+            $filters['status']
+        );
+        $summary = $this->reportModel->getTransactionSummary(
+            $filters['start_date'],
+            $filters['end_date'],
+            $filters['type'],
+            $filters['status']
+        );
+        $stockItems = $this->reportModel->getStockSummary();
+
+        $filename = 'laporan_persediaan_' . $filters['start_date'] . '_sd_' . $filters['end_date'] . '.xls';
+
+        header('Content-Type: application/vnd.ms-excel; charset=UTF-8');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Pragma: no-cache');
+        header('Expires: 0');
+
+        echo "\xEF\xBB\xBF";
+        echo '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>';
+        echo '<h3>LAPORAN PERSEDIAAN &amp; TRANSAKSI BARANG ATK &mdash; ' . e(appConfig('name')) . '</h3>';
+        echo '<p>Periode: ' . e(formatDate($filters['start_date'])) . ' s/d ' . e(formatDate($filters['end_date'])) .
+             ' | Total Transaksi: ' . (int) $summary['total_tx'] .
+             ' | Barang Masuk (Approved): ' . (int) $summary['total_in_approved'] .
+             ' | Barang Keluar (Approved): ' . (int) $summary['total_out_approved'] . '</p>';
+
+        echo '<h4>1. Riwayat Transaksi</h4>';
+        echo '<table border="1" cellspacing="0" cellpadding="5">';
+        echo '<tr style="background-color:#0f172a;color:#ffffff;font-weight:bold;">';
+        echo '<th>No</th><th>Kode Transaksi</th><th>Tanggal</th><th>Kode Barang</th><th>Nama Barang</th>';
+        echo '<th>Kategori</th><th>Jenis</th><th>Jumlah</th><th>Satuan</th><th>Supplier</th>';
+        echo '<th>Status</th><th>Petugas Input</th><th>Diproses Oleh</th><th>Keterangan</th>';
+        echo '</tr>';
+
+        $no = 1;
+        foreach ($transactions as $row) {
+            echo '<tr>';
+            echo '<td>' . $no++ . '</td>';
+            echo '<td>' . e($row['transaction_code']) . '</td>';
+            echo '<td>' . e($row['transaction_date']) . '</td>';
+            echo '<td>' . e($row['item_code']) . '</td>';
+            echo '<td>' . e($row['item_name']) . '</td>';
+            echo '<td>' . e($row['category_name']) . '</td>';
+            echo '<td>' . ($row['type'] === 'in' ? 'Barang Masuk' : 'Barang Keluar') . '</td>';
+            echo '<td>' . (int) $row['quantity'] . '</td>';
+            echo '<td>' . e($row['unit_symbol']) . '</td>';
+            echo '<td>' . e($row['supplier_name'] ?? '-') . '</td>';
+            echo '<td>' . e(strtoupper($row['status'])) . '</td>';
+            echo '<td>' . e($row['created_by_name']) . '</td>';
+            echo '<td>' . e($row['approved_by_name'] ?? '-') . '</td>';
+            echo '<td>' . e($row['note'] ?? '-') . '</td>';
+            echo '</tr>';
+        }
+        echo '</table><br>';
+
+        echo '<h4>2. Posisi Stok Barang Saat Ini</h4>';
+        echo '<table border="1" cellspacing="0" cellpadding="5">';
+        echo '<tr style="background-color:#0f172a;color:#ffffff;font-weight:bold;">';
+        echo '<th>No</th><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Lokasi</th><th>Stok Aktual</th><th>Stok Minimum</th><th>Satuan</th><th>Kondisi</th>';
+        echo '</tr>';
+
+        $noStock = 1;
+        foreach ($stockItems as $item) {
+            $isLow = (int) $item['stock'] <= (int) $item['min_stock'];
+            echo '<tr>';
+            echo '<td>' . $noStock++ . '</td>';
+            echo '<td>' . e($item['code']) . '</td>';
+            echo '<td>' . e($item['name']) . '</td>';
+            echo '<td>' . e($item['category_name']) . '</td>';
+            echo '<td>' . e($item['location'] ?: '-') . '</td>';
+            echo '<td>' . (int) $item['stock'] . '</td>';
+            echo '<td>' . (int) $item['min_stock'] . '</td>';
+            echo '<td>' . e($item['unit_symbol']) . '</td>';
+            echo '<td>' . ($isLow ? 'Perlu Restock' : 'Aman') . '</td>';
+            echo '</tr>';
+        }
+        echo '</table></body></html>';
+        exit;
     }
 
     public function exportCsv(): void

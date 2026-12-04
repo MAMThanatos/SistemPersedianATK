@@ -1,7 +1,7 @@
 <?php
 $exportQuery = http_build_query([
     'page'       => 'reports',
-    'action'     => 'exportCsv',
+    'action'     => 'exportExcel',
     'start_date' => $filters['start_date'],
     'end_date'   => $filters['end_date'],
     'type'       => $filters['type'],
@@ -32,7 +32,7 @@ $exportQuery = http_build_query([
                 <i class="bi bi-printer me-1"></i> Cetak Laporan
             </button>
             <a href="<?= e(baseUrl('index.php?' . $exportQuery)) ?>" class="btn btn-success px-3 py-2 fw-semibold rounded-3">
-                <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
+                <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
             </a>
         </div>
     <?php endif; ?>

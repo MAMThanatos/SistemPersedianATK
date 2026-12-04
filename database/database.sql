@@ -264,7 +264,9 @@ INSERT INTO `units` (`id`, `name`, `symbol`) VALUES
 INSERT INTO `suppliers` (`id`, `name`, `contact_person`, `phone`, `email`, `address`) VALUES
 (1, 'PT Mitra Kertas Nusantara', 'Andi Pratama', '021-5551234', 'sales@mitrakertas.co.id', 'Jl. Industri Raya No. 45, Jakarta Pusat'),
 (2, 'CV Sumber Alat Tulis', 'Dewi Lestari', '021-7789012', 'order@sumberatk.com', 'Jl. Fatmawati No. 18, Jakarta Selatan'),
-(3, 'PT Solusi Printer Mandiri', 'Rizky Hidayat', '022-4203344', 'cs@solusiprinter.id', 'Jl. Asia Afrika No. 92, Bandung');
+(3, 'PT Solusi Printer Mandiri', 'Rizky Hidayat', '022-4203344', 'cs@solusiprinter.id', 'Jl. Asia Afrika No. 92, Bandung'),
+(4, 'PT Graha Arsip Sejahtera', 'Nadia Putri', '021-8894510', 'halo@grahaarsip.co.id', 'Jl. Kalimalang Raya No. 12, Bekasi'),
+(5, 'CV Sentosa Tech Supply', 'Fajar Nugroho', '024-7602198', 'sales@sentosatech.id', 'Jl. Pandanaran No. 77, Semarang');
 
 -- 8. Items (Beberapa item sengaja diset <= min_stock untuk simulasi alert stok menipis)
 INSERT INTO `items` (`id`, `code`, `name`, `category_id`, `unit_id`, `stock`, `min_stock`, `location`, `description`) VALUES
@@ -275,7 +277,11 @@ INSERT INTO `items` (`id`, `code`, `name`, `category_id`, `unit_id`, `stock`, `m
 (5, 'ATK-005', 'Tinta Epson 003 Black Original', 3, 2, 4, 6, 'Rak C-01', 'Tinta botol hitam original untuk printer EcoTank'),
 (6, 'ATK-006', 'Ordner Bantex Folio 7cm Biru', 4, 2, 30, 10, 'Rak D-01', 'Ordner penyimpan arsip ukuran folio punggung 7 cm'),
 (7, 'ATK-007', 'Binder Clip No. 200 Joyko', 4, 3, 18, 6, 'Rak D-02', 'Penjepit kertas ukuran sedang 41mm, 1 box isi 12 pcs'),
-(8, 'ATK-008', 'Baterai Alkaline AA Energizer', 5, 4, 15, 5, 'Rak E-01', 'Baterai AA isi 4 pcs per pack untuk mouse/remote');
+(8, 'ATK-008', 'Baterai Alkaline AA Energizer', 5, 4, 15, 5, 'Rak E-01', 'Baterai AA isi 4 pcs per pack untuk mouse/remote'),
+(9, 'ATK-009', 'Amplop Putih Jaya 90gsm 100s', 1, 3, 20, 6, 'Rak A-03', 'Amplop dinas berlem perekat isi 100 lembar per box'),
+(10, 'ATK-010', 'Tinta Epson 003 Cyan Original', 3, 2, 3, 5, 'Rak C-02', 'Tinta botol warna biru (cyan) original untuk printer EcoTank'),
+(11, 'ATK-011', 'Stapler HD-50 Max Japan', 4, 2, 14, 4, 'Rak D-03', 'Stapler ukuran sedang untuk isi staples No. 3'),
+(12, 'ATK-012', 'Flashdisk SanDisk 32GB USB 3.0', 5, 5, 9, 4, 'Rak E-02', 'Media penyimpanan eksternal untuk arsip digital divisi');
 
 -- 9. Stock Transactions (Contoh riwayat transaksi masuk/keluar & status approval)
 INSERT INTO `stock_transactions` (`id`, `transaction_code`, `item_id`, `supplier_id`, `user_id`, `approved_by`, `type`, `quantity`, `note`, `status`, `transaction_date`) VALUES
@@ -283,4 +289,9 @@ INSERT INTO `stock_transactions` (`id`, `transaction_code`, `item_id`, `supplier
 (2, 'TRX-IN-20261122-002', 3, 2, 2, 3, 'in', 15, 'Restock pulpen gel untuk ruang rapat & admin', 'approved', '2026-11-22'),
 (3, 'TRX-OUT-20261124-003', 5, NULL, 2, 3, 'out', 4, 'Permintaan Divisi Keuangan & Sekretariat', 'approved', '2026-11-24'),
 (4, 'TRX-OUT-20261127-004', 2, NULL, 2, NULL, 'out', 5, 'Permintaan Divisi Operasional (menunggu approval Manager)', 'pending', '2026-11-27'),
-(5, 'TRX-OUT-20261126-005', 6, NULL, 2, 3, 'out', 10, 'Permintaan berlebih dibatalkan karena revisi divisi', 'rejected', '2026-11-26');
+(5, 'TRX-OUT-20261126-005', 6, NULL, 2, 3, 'out', 10, 'Permintaan berlebih dibatalkan karena revisi divisi', 'rejected', '2026-11-26'),
+(6, 'TRX-IN-20261201-001', 9, 1, 2, 3, 'in', 12, 'Pengadaan amplop dinas awal bulan Desember', 'approved', '2026-12-01'),
+(7, 'TRX-IN-20261202-002', 11, 4, 2, 3, 'in', 8, 'Penambahan stok stapler arsip dari PT Graha Arsip', 'approved', '2026-12-02'),
+(8, 'TRX-OUT-20261203-003', 4, NULL, 2, 3, 'out', 3, 'Kebutuhan spidol whiteboard ruang kelas & rapat', 'approved', '2026-12-03'),
+(9, 'TRX-OUT-20261203-004', 12, NULL, 2, 3, 'out', 2, 'Distribusi flashdisk untuk tim IT & administrasi', 'approved', '2026-12-03'),
+(10, 'TRX-IN-20261204-005', 10, 3, 2, NULL, 'in', 10, 'Pengajuan restock tinta Cyan (menunggu approval Manager)', 'pending', '2026-12-04');
